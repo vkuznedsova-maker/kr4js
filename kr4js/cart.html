@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина интернет-магазина семян безумного Дэйва">
+    <title>Корзина – Интернет-магазин семян безумного Дэйва</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Корзина – Интернет-магазин семян безумного Дэйва">
+    <meta property="og:description" content="Учебный frontend-проект интернет-магазин семян безумного Дэйва.">
+</head>
+<body>
+
+    <header>
+        <div class="site-header">
+            <a class="site-logo" href="index.html">
+                <img src="images/plants_vs_zombies.png" alt="ShopProject" class="site-logo__img">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="index.html#advantages">Преимущества</a></li>
+                    <li><a href="index.html#popular">Популярные семена</a></li>
+                    <li><a href="index.html#contacts">Обратная связь</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Корзина</span>
+        </nav>
+
+        <section class="section">
+            <h1>Корзина</h1>
+
+            <div class="cart-empty" id="cart-empty" hidden>
+                <p>В корзине пока пусто.</p>
+                <a href="catalog.html" class="button">Перейти в каталог</a>
+            </div>
+
+            <div class="cart-content" id="cart-content" hidden>
+                <ul class="cart-list" id="cart-list"></ul>
+
+                <div class="cart-summary">
+                    <p class="cart-summary__row">
+                        Позиций: <span id="cart-items-count">0</span>
+                    </p>
+                    <p class="cart-summary__row cart-summary__row--total">
+                        Итого: <span id="cart-total">0 руб.</span>
+                    </p>
+                    <div class="cart-actions">
+                        <a href="order.html" class="button">Оформить заявку</a>
+                        <button type="button" class="button button--secondary" id="clear-cart">Очистить корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Учебный проект. Все права защищены корпорацией Bloom&Doom.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

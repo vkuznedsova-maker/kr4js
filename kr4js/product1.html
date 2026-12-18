@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подсолнух – Интернет-магазин семян безумного Дэйва</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Подсолнух – Интернет-магазин семян безумного Дэйва">
+    <meta property="og:description" content="Учебный frontend-проект интернет-магазин семян безумного Дэйва.">
+</head>
+<body>
+
+    <header>
+        <div class="site-header">
+            <a class="site-logo" href="index.html">
+                <img src="images/plants_vs_zombies.png" alt="ShopProject" class="site-logo__img">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="index.html#advantages">Преимущества</a></li>
+                    <li><a href="index.html#popular">Популярные семена</a></li>
+                    <li><a href="index.html#contacts">Обратная связь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <span>Подсолнух</span>
+        </nav>
+
+        <section class="section product-page">
+
+            <div class="product-page__layout">
+
+                <div class="product-page__image">
+                    <img src="images/Giant_Sunflower_seed_packet.png" alt="Подсолнух">
+                </div>
+
+                <div class="product-page__info">
+                    <h1>Подсолнух</h1>
+                    <p class="product-page__status">В наличии</p>
+                    <p class="product-card__price">Цена: 100000 руб.</p>
+                    <p>
+                        Огромный солнечный цветок, который отпугивает зомби одним своим видом
+                        и даёт много солнца.
+                    </p>
+
+                    <a class="button" href="index.html#contacts">Оформить заявку</a>
+
+                    <h2>Подробные характеристики</h2>
+
+                    <ul class="product-page__features">
+                        <li><strong>Тип:</strong> Солнечное растение.</li>
+                        <li><strong>Стойкость:</strong> Высокая.</li>
+                        <li><strong>Урон:</strong> Отсутствует (защита и генерация солнца).</li>
+                        <li><strong>Время созревания:</strong> 7–10 дней.</li>
+                        <li><strong>Полив:</strong> Умеренный, любит солнце.</li>
+                        <li><strong>Почва:</strong> Плодородная, дренированная.</li>
+                        <li><strong>Особенность:</strong> Отлично подходит для первой линии обороны газона.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contacts">
+        <p>&copy; 2026 Учебный проект. Все права защищены корпорацией Bloom&Doom.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/product.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

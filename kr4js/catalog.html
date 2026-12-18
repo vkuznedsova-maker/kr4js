@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Интернет-магазин семян безумного Дэйва">
+    <title>Каталог – Интернет-магазин семян безумного Дэйва</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Каталог – Интернет-магазин семян безумного Дэйва">
+    <meta property="og:description" content="Учебный frontend-проект интернет-магазин семян безумного Дэйва.">
+</head>
+<body>
+
+    <header>
+        <div class="site-header">
+            <a class="site-logo" href="index.html">
+                <img src="images/plants_vs_zombies.png" alt="ShopProject" class="site-logo__img">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="index.html#advantages">Преимущества</a></li>
+                    <li><a href="index.html#popular">Популярные семена</a></li>
+                    <li><a href="index.html#contacts">Обратная связь</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Каталог</span>
+        </nav>
+
+        <section class="section">
+            <h1>Каталог семян</h1>
+            <p>Используйте поиск, фильтр по категории и сортировку.</p>
+        </section>
+
+        <section class="catalog-layout">
+
+            <aside class="catalog-filters">
+                <h2>Фильтры</h2>
+
+                <div class="filter-block">
+                    <label for="search-input">Поиск по названию</label>
+                    <input type="search" id="search-input" placeholder="Например, Подсолнух">
+                </div>
+
+                <div class="filter-block">
+                    <label for="category-filter">Категория</label>
+                    <select id="category-filter">
+                        <option value="all">Все категории</option>
+                        <option value="sun">Солнечные</option>
+                        <option value="shooter">Стреляющие</option>
+                        <option value="melee">Плотоядные</option>
+                    </select>
+                </div>
+
+                <div class="filter-block">
+                    <label for="sort-select">Сортировка</label>
+                    <select id="sort-select">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Цена: сначала дешевле</option>
+                        <option value="price-desc">Цена: сначала дороже</option>
+                        <option value="title-asc">Название: А → Я</option>
+                    </select>
+                </div>
+
+                <button type="button" class="button button--secondary" id="reset-filters">Сбросить</button>
+
+            </aside>
+
+            <section class="catalog-products">
+                <h2>Список семян</h2>
+                <p class="products-count" id="products-count" aria-live="polite"></p>
+                <div class="products-grid" id="products-container"></div>
+                <p class="empty-state" id="empty-state" hidden>
+                    Ничего не найдено. Попробуйте изменить запрос или сбросить фильтры.
+                </p>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Учебный проект. Все права защищены корпорацией Bloom&Doom.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+        <h2 id="order-dialog-title">Оформление заявки</h2>
+
+        <form class="order-form" id="quick-order-form" method="dialog" novalidate>
+
+            <input id="selected-product" name="selected-product" type="hidden">
+
+            <div class="form-field">
+                <label for="quick-name">Имя</label>
+                <input id="quick-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+                <span class="field-error" id="quick-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="quick-email">E-mail</label>
+                <input id="quick-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+                <span class="field-error" id="quick-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="quick-product">Выбранный товар</label>
+                <input id="quick-product" name="product" type="text" readonly>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Отправить</button>
+                <button type="button" id="close-order-dialog">Закрыть</button>
+            </div>
+
+        </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" hidden>
+        Форма успешно отправлена!
+    </p>
+
+    <script src="js/data.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

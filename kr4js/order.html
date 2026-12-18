@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оформление заявки на семена безумного Дэйва">
+    <title>Оформление заявки – Интернет-магазин семян безумного Дэйва</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Оформление заявки – Интернет-магазин семян безумного Дэйва">
+    <meta property="og:description" content="Учебный frontend-проект интернет-магазин семян безумного Дэйва.">
+</head>
+<body>
+
+    <header>
+        <div class="site-header">
+            <a class="site-logo" href="index.html">
+                <img src="images/plants_vs_zombies.png" alt="ShopProject" class="site-logo__img">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="index.html#advantages">Преимущества</a></li>
+                    <li><a href="index.html#popular">Популярные семена</a></li>
+                    <li><a href="index.html#contacts">Обратная связь</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Оформление заявки</span>
+        </nav>
+
+        <section class="section">
+            <h1>Оформление заявки</h1>
+            <p>Заполните форму — мы свяжемся с вами в течение 24 часов.</p>
+
+            <form class="order-form" id="order-form" novalidate>
+
+                <div class="form-field">
+                    <label for="name">Имя *</label>
+                    <input id="name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="name" required>
+                    <span class="field-error" id="name-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">E-mail *</label>
+                    <input id="email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+                    <span class="field-error" id="email-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Телефон *</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+                    <span class="field-error" id="phone-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="date">Дата связи *</label>
+                    <input id="date" name="date" type="date" required>
+                    <span class="field-error" id="date-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="topic">Тема заявки *</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">Выберите тему</option>
+                        <option value="product">Заказ товара</option>
+                        <option value="consultation">Консультация</option>
+                        <option value="delivery">Доставка</option>
+                    </select>
+                    <span class="field-error" id="topic-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                    <label for="product">Интересующее растение</label>
+                    <input id="product" name="product" type="text" placeholder="Например, Подсолнух">
+                </div>
+
+                <div class="form-field">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
+                </div>
+
+                <div class="form-field form-field--checkbox">
+                    <label>
+                        <input id="agree" name="agree" type="checkbox" required>
+                        Я согласен на обработку данных *
+                    </label>
+                    <span class="field-error" id="agree-error" role="alert"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Отправить заявку</button>
+                </div>
+
+            </form>
+
+            <div class="success-message" id="success-message" hidden>
+                <p>Заявка успешно подготовлена! Мы свяжемся с вами в указанную дату.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="info-title">
+            <h2 id="info-title">Как проходит заказ</h2>
+            <ol class="process-steps">
+                <li>Вы заполняете форму заявки</li>
+                <li>Менеджер связывается с вами в течение 24 часов</li>
+                <li>Обсуждаем детали и отвечаем на вопросы</li>
+                <li>Организуем доставку семян</li>
+                <li>Вы высаживаете растения и защищаете газон</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Учебный проект. Все права защищены корпорацией Bloom&Doom.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
